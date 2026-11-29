@@ -2,13 +2,13 @@ import express from 'express';
 import { createDrive, getDrives, getDriveById, updateDrive } from '../controllers/driveController.js';
 import { checkEligibility, applyToDrive, getDriveApplicants } from '../controllers/applicationController.js';
 import { updateDriveLogistics, markAttendance } from '../controllers/coordinatorController.js';
-import { updateApplicationStatus, publishResults } from '../controllers/recruiterController.js';
+import { updateApplicationStatus, publishResults, correctOutcome } from '../controllers/recruiterController.js';
 import { authenticate, authorizeRoles } from '../middleware/auth.js';
 import { requireApprovedRecruiter } from '../middleware/recruiterApprovalGuard.js';
 import { validateBody, validateParams } from '../middleware/validate.js';
 import { createDriveSchema, updateDriveSchema } from '../validators/driveValidator.js';
 import { updateLogisticsSchema, markAttendanceSchema } from '../validators/coordinatorValidator.js';
-import { updateApplicationStatusSchema } from '../validators/recruiterValidator.js';
+import { updateApplicationStatusSchema, correctOutcomeSchema } from '../validators/recruiterValidator.js';
 import { z } from 'zod';
 
 const router = express.Router();
@@ -66,6 +66,15 @@ router.post(
   authorizeRoles('recruiter'),
   validateParams(driveIdParamSchema),
   publishResults
+);
+
+// PATCH /api/drives/:driveId/applications/:applicationId/correct-outcome (Owning recruiter only)
+router.patch(
+  '/:driveId/applications/:applicationId/correct-outcome',
+  authorizeRoles('recruiter'),
+  validateParams(attendanceParamSchema),
+  validateBody(correctOutcomeSchema),
+  correctOutcome
 );
 
 // PATCH /api/drives/:driveId/logistics (Coordinator only)

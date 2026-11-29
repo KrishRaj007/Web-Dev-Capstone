@@ -28,7 +28,7 @@ const correctionRequestSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Pending', 'Unlocked', 'Rejected'],
+      enum: ['Pending', 'Unlocked', 'Rejected', 'Resolved'],
       default: 'Pending',
     },
     reviewedBy: {

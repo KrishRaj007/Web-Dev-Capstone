@@ -7,3 +7,11 @@ export const reviewRecruiterSchema = z
     }),
   })
   .strict();
+
+export const reviewCorrectionSchema = z
+  .object({
+    decision: z.enum(['Unlocked', 'Rejected'], {
+      required_error: 'Decision must be either Unlocked or Rejected',
+    }),
+  })
+  .strict();

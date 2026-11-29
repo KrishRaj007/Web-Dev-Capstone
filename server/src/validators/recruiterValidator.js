@@ -7,3 +7,11 @@ export const updateApplicationStatusSchema = z
     }),
   })
   .strict();
+
+export const correctOutcomeSchema = z
+  .object({
+    outcome: z.enum(['Selected', 'Rejected'], {
+      required_error: 'Outcome must be either Selected or Rejected',
+    }),
+  })
+  .strict();
