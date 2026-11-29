@@ -3,6 +3,7 @@ import { getMyOffers, acceptOffer, declineOffer, getMyProfile } from '../control
 import { authenticate, authorizeRoles } from '../middleware/auth.js';
 import { validateParams } from '../middleware/validate.js';
 import { z } from 'zod';
+import { getMyApplications } from '../controllers/applicationController.js';
 
 const router = express.Router();
 
@@ -13,6 +14,7 @@ const offerIdParamSchema = z.object({
 });
 
 router.get('/profile', getMyProfile);
+router.get('/applications', getMyApplications);
 
 // GET /api/student/offers
 router.get('/offers', getMyOffers);
