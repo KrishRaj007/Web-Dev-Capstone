@@ -6,6 +6,7 @@ import {
   reviewCorrectionRequest,
   searchStudents,
   updateStudentDebarment,
+  listAuditLogs,
 } from '../controllers/adminController.js';
 import { authenticate, authorizeRoles } from '../middleware/auth.js';
 import { validateBody, validateParams } from '../middleware/validate.js';
@@ -49,6 +50,8 @@ router.patch(
   validateBody(updateStudentDebarmentSchema),
   updateStudentDebarment
 );
+
+router.get('/audit-logs', listAuditLogs);
 
 router.get('/corrections', listCorrectionRequests);
 router.patch(

@@ -3,6 +3,20 @@ import RecruiterProfile from '../models/RecruiterProfile.js';
 import AuditLog from '../models/AuditLog.js';
 import { ConflictError, NotFoundError } from '../errors.js';
 import StudentProfile from '../models/StudentProfile.js';
+import AuditLog from '../models/AuditLog.js';
+
+export async function listAuditLogs(req, res, next) {
+  try {
+    const logs = await AuditLog.find()
+      .populate('actorId', 'name email')
+      .sort({ createdAt: -1 })
+      .limit(200)
+      .lean();
+    res.status(200).json({ success: true, count: logs.length, data: logs });
+  } catch (err) {
+    next(err);
+  }
+}
 
 export async function searchStudents(req, res, next) {
   try {
