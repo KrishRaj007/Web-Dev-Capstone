@@ -8,8 +8,16 @@ import AuditLog from '../models/AuditLog.js';
 import { ConflictError, UnauthorizedError, ValidationError } from '../errors.js';
 
 export async function register(req, res, next) {
-  const session = await mongoose.startSession();
-  session.startTransaction();
+  let session = null;
+  try {
+    session = await mongoose.startSession();
+    session.startTransaction();
+  } catch {
+    session = null;
+  }
+
+  const sessionOpt = session ? { session } : {};
+
   try {
     const { name, email, password, role, rollNumber, branch, cgpa, backlogs, companyName, designation } = req.body;
 
@@ -17,29 +25,35 @@ export async function register(req, res, next) {
       throw new ValidationError('Registration is only allowed for student or recruiter roles');
     }
 
-    const existing = await User.findOne({ email }).session(session);
+    const existing = await (session ? User.findOne({ email }).session(session) : User.findOne({ email }));
     if (existing) throw new ConflictError('An account with this email already exists');
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const [user] = await User.create([{ name, email, passwordHash, role }], { session });
+    const [user] = await User.create([{ name, email, passwordHash, role }], sessionOpt);
 
     if (role === 'student') {
-      await StudentProfile.create([{ userId: user._id, rollNumber, branch, cgpa: Number(cgpa), backlogs: Number(backlogs) || 0 }], { session });
+      await StudentProfile.create([{ userId: user._id, rollNumber, branch, cgpa: Number(cgpa), backlogs: Number(backlogs) || 0 }], sessionOpt);
     } else {
-      await RecruiterProfile.create([{ userId: user._id, companyName, designation }], { session });
+      await RecruiterProfile.create([{ userId: user._id, companyName, designation }], sessionOpt);
     }
 
-    await AuditLog.create([{ actorId: user._id, actorRole: role, action: 'REGISTER', entityType: 'User', entityId: user._id, metadata: { email, role } }], { session });
+    await AuditLog.create([{ actorId: user._id, actorRole: role, action: 'REGISTER', entityType: 'User', entityId: user._id, metadata: { email, role } }], sessionOpt);
 
-    await session.commitTransaction();
+    if (session) {
+      await session.commitTransaction();
+    }
 
     const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
     res.status(201).json({ success: true, message: 'Account created successfully', data: { token, user: { id: user._id, name: user.name, email: user.email, role: user.role } } });
   } catch (err) {
-    await session.abortTransaction();
+    if (session) {
+      await session.abortTransaction();
+    }
     next(err);
   } finally {
-    session.endSession();
+    if (session) {
+      session.endSession();
+    }
   }
 }
 
