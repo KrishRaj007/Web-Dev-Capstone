@@ -7,6 +7,18 @@ import Notification from '../models/Notification.js';
 import AuditLog from '../models/AuditLog.js';
 import { ConflictError, ForbiddenError, NotFoundError } from '../errors.js';
 
+export async function getMyProfile(req, res, next) {
+  try {
+    const profile = await StudentProfile.findOne({ userId: req.user.id })
+      .select('rollNumber branch cgpa backlogs isDebarred debarReason placementStatus');
+    if (!profile) throw new NotFoundError('Student profile not found');
+
+    res.status(200).json({ success: true, data: profile });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function getMyOffers(req, res, next) {
   try {
     const offers = await Offer.find({ studentId: req.user.id })
