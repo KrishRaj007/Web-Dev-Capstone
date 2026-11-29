@@ -4,7 +4,19 @@ import Application from '../models/Application.js';
 import Offer from '../models/Offer.js';
 import Notification from '../models/Notification.js';
 import AuditLog from '../models/AuditLog.js';
+import RecruiterProfile from '../models/RecruiterProfile.js';
 import { ConflictError, ForbiddenError, NotFoundError } from '../errors.js';
+
+export async function getMyRecruiterProfile(req, res, next) {
+  try {
+    const profile = await RecruiterProfile.findOne({ userId: req.user.id })
+      .select('companyName designation approvalStatus');
+    if (!profile) throw new NotFoundError('Recruiter profile not found');
+    res.status(200).json({ success: true, data: profile });
+  } catch (err) {
+    next(err);
+  }
+}
 
 export async function updateApplicationStatus(req, res, next) {
   let session = null;
