@@ -98,3 +98,6 @@ export async function reviewRecruiter(req, res, next) {
     }
   }
 }
+
+export { listCorrectionRequests, reviewCorrectionRequest } from './correctionController.js';
+

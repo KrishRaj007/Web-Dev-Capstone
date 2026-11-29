@@ -239,3 +239,6 @@ export async function publishResults(req, res, next) {
     }
   }
 }
+
+export { correctOutcome } from './correctionController.js';
+
