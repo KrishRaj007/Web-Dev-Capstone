@@ -108,7 +108,7 @@ export async function submitCorrectionRequest(req, res, next) {
 export async function listCorrectionRequests(req, res, next) {
   try {
     const list = await CorrectionRequest.find()
-      .populate('applicationId')
+      .populate({ path: 'applicationId', populate: { path: 'studentId', select: 'name email' } })
       .populate('driveId', 'companyName roleTitle')
       .populate('requestedBy', 'name email role')
       .populate('reviewedBy', 'name email')
