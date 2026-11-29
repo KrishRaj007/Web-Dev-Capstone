@@ -1,5 +1,5 @@
 import express from 'express';
-import { getMyOffers, acceptOffer, declineOffer } from '../controllers/studentController.js';
+import { getMyOffers, acceptOffer, declineOffer, getMyProfile } from '../controllers/studentController.js';
 import { authenticate, authorizeRoles } from '../middleware/auth.js';
 import { validateParams } from '../middleware/validate.js';
 import { z } from 'zod';
@@ -11,6 +11,8 @@ router.use(authenticate, authorizeRoles('student'));
 const offerIdParamSchema = z.object({
   offerId: z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid offer ID format'),
 });
+
+router.get('/profile', getMyProfile);
 
 // GET /api/student/offers
 router.get('/offers', getMyOffers);
