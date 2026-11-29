@@ -1,5 +1,6 @@
 import express from 'express';
 import { createDrive, getDrives, getDriveById, updateDrive } from '../controllers/driveController.js';
+import { checkEligibility, applyToDrive, getDriveApplicants } from '../controllers/applicationController.js';
 import { authenticate, authorizeRoles } from '../middleware/auth.js';
 import { requireApprovedRecruiter } from '../middleware/recruiterApprovalGuard.js';
 import { validateBody, validateParams } from '../middleware/validate.js';
@@ -16,6 +17,30 @@ const driveIdParamSchema = z.object({
 
 // GET /api/drives (Scoped by role)
 router.get('/', getDrives);
+
+// GET /api/drives/:driveId/eligibility (Student only)
+router.get(
+  '/:driveId/eligibility',
+  authorizeRoles('student'),
+  validateParams(driveIdParamSchema),
+  checkEligibility
+);
+
+// POST /api/drives/:driveId/apply (Student only)
+router.post(
+  '/:driveId/apply',
+  authorizeRoles('student'),
+  validateParams(driveIdParamSchema),
+  applyToDrive
+);
+
+// GET /api/drives/:driveId/applications (Owning recruiter, coordinator, admin)
+router.get(
+  '/:driveId/applications',
+  authorizeRoles('recruiter', 'coordinator', 'admin'),
+  validateParams(driveIdParamSchema),
+  getDriveApplicants
+);
 
 // GET /api/drives/:driveId
 router.get('/:driveId', validateParams(driveIdParamSchema), getDriveById);
