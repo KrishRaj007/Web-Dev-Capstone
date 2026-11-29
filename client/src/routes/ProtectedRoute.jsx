@@ -1,5 +1,6 @@
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import LoadingSkeleton from '../components/common/LoadingSkeleton';
 
 export default function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
@@ -7,8 +8,9 @@ export default function ProtectedRoute({ children, allowedRoles }) {
 
   if (loading) {
     return (
-      <main role="status" aria-live="polite" style={{ maxWidth: 720, margin: '4rem auto', padding: '0 1.5rem' }}>
+      <main role="status" aria-live="polite" className="page-container">
         <p>Checking your session...</p>
+        <LoadingSkeleton rows={3} />
       </main>
     );
   }

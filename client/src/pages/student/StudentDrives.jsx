@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import client from '../../api/client';
+import ConfirmModal from '../../components/common/ConfirmModal';
 
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 
@@ -11,6 +12,7 @@ export default function StudentDrives() {
   const [applying, setApplying] = useState(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [confirmDrive, setConfirmDrive] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -48,8 +50,10 @@ export default function StudentDrives() {
       await client.post(`/api/drives/${drive._id}/apply`);
       setApplied((current) => new Set(current).add(drive._id));
       setNotice(`Application submitted for ${drive.roleTitle} at ${drive.companyName}.`);
+      setConfirmDrive(null);
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Unable to submit your application.');
+      setConfirmDrive(null);
     } finally {
       setApplying(null);
     }
@@ -87,7 +91,7 @@ export default function StudentDrives() {
                   <div><dt className="text-xs text-muted">Deadline</dt><dd className="mt-1 font-medium">{new Date(drive.deadline).toLocaleDateString()}</dd></div>
                   <div><dt className="text-xs text-muted">Status</dt><dd className="mt-1 font-medium">{drive.status}</dd></div>
                 </dl>
-                <button type="button" onClick={() => apply(drive)} disabled={!isEligible || alreadyApplied || applying === drive._id}
+                <button type="button" onClick={() => setConfirmDrive(drive)} disabled={!isEligible || alreadyApplied || applying === drive._id}
                   className="mt-5 px-4 py-2 text-sm font-medium bg-primary text-white border border-primary rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">
                   {alreadyApplied ? 'Applied' : applying === drive._id ? 'Applying...' : 'Apply'}
                 </button>
@@ -96,6 +100,15 @@ export default function StudentDrives() {
           })}
         </ul>
       )}
+      <ConfirmModal
+        isOpen={Boolean(confirmDrive)}
+        title="Confirm application"
+        message={`Apply to ${confirmDrive?.companyName} for ${confirmDrive?.roleTitle}?`}
+        confirmLabel={applying ? 'Applying...' : 'Apply'}
+        busy={Boolean(applying)}
+        onConfirm={() => confirmDrive && apply(confirmDrive)}
+        onCancel={() => setConfirmDrive(null)}
+      />
     </main>
   );
 }
