@@ -4,7 +4,40 @@ import Application from '../models/Application.js';
 import Offer from '../models/Offer.js';
 import Notification from '../models/Notification.js';
 import AuditLog from '../models/AuditLog.js';
+import RecruiterProfile from '../models/RecruiterProfile.js';
+import CorrectionRequest from '../models/CorrectionRequest.js';
 import { ConflictError, ForbiddenError, NotFoundError } from '../errors.js';
+
+export async function getMyRecruiterProfile(req, res, next) {
+  try {
+    const profile = await RecruiterProfile.findOne({ userId: req.user.id })
+      .select('companyName designation approvalStatus');
+    if (!profile) throw new NotFoundError('Recruiter profile not found');
+    res.status(200).json({ success: true, data: profile });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function listMyUnlockedCorrections(req, res, next) {
+  try {
+    const drives = await Drive.find({ recruiterId: req.user.id }).select('_id');
+    const requests = await CorrectionRequest.find({
+      status: 'Unlocked',
+      driveId: { $in: drives.map((drive) => drive._id) },
+    })
+      .populate('driveId', 'companyName roleTitle')
+      .populate({
+        path: 'applicationId',
+        select: 'status isLocked studentId',
+        populate: { path: 'studentId', select: 'name email' },
+      })
+      .sort({ updatedAt: -1 });
+    res.status(200).json({ success: true, count: requests.length, data: requests });
+  } catch (err) {
+    next(err);
+  }
+}
 
 export async function updateApplicationStatus(req, res, next) {
   let session = null;

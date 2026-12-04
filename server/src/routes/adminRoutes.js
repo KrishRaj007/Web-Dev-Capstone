@@ -4,6 +4,9 @@ import {
   reviewRecruiter,
   listCorrectionRequests,
   reviewCorrectionRequest,
+  searchStudents,
+  updateStudentDebarment,
+  listAuditLogs,
 } from '../controllers/adminController.js';
 import { authenticate, authorizeRoles } from '../middleware/auth.js';
 import { validateBody, validateParams } from '../middleware/validate.js';
@@ -23,6 +26,15 @@ const correctionIdParamSchema = z.object({
   correctionId: z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid correction ID format'),
 });
 
+const studentProfileIdParamSchema = z.object({
+  studentProfileId: z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid student profile ID format'),
+});
+
+const updateStudentDebarmentSchema = z.object({
+  isDebarred: z.boolean(),
+  reason: z.string().trim().min(10, 'Provide a reason of at least 10 characters'),
+}).strict();
+
 router.get('/recruiters', listRecruiters);
 router.patch(
   '/recruiters/:recruiterProfileId/review',
@@ -30,6 +42,16 @@ router.patch(
   validateBody(reviewRecruiterSchema),
   reviewRecruiter
 );
+
+router.get('/students', searchStudents);
+router.patch(
+  '/students/:studentProfileId/debarment',
+  validateParams(studentProfileIdParamSchema),
+  validateBody(updateStudentDebarmentSchema),
+  updateStudentDebarment
+);
+
+router.get('/audit-logs', listAuditLogs);
 
 router.get('/corrections', listCorrectionRequests);
 router.patch(

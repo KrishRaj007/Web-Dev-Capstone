@@ -6,6 +6,17 @@ import AuditLog from '../models/AuditLog.js';
 import { evaluateEligibility } from '../services/eligibilityService.js';
 import { ConflictError, ForbiddenError, NotFoundError } from '../errors.js';
 
+export async function getMyApplications(req, res, next) {
+  try {
+    const applications = await Application.find({ studentId: req.user.id })
+      .populate('driveId', 'companyName roleTitle')
+      .sort({ createdAt: -1 });
+    res.status(200).json({ success: true, count: applications.length, data: applications });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function checkEligibility(req, res, next) {
   try {
     const { driveId } = req.params;
