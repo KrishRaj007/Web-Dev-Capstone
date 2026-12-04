@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T14:45:00+05:30",
+  "title": "Design System: CareerForge",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "primary", "displayName": "Campus Forest", "canonical": "#183c3a" },
+      "leaf": { "role": "primary", "displayName": "Leaf Green", "canonical": "#2c6d4b" },
+      "amber": { "role": "secondary", "displayName": "Warm Amber", "canonical": "#a8722d" },
+      "lavender": { "role": "tertiary", "displayName": "Soft Lavender", "canonical": "#7868a2" },
+      "terracotta": { "role": "tertiary", "displayName": "Muted Terracotta", "canonical": "#bd664d" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#233330" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fffefa" },
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#f4f7f2" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "System Display", "purpose": "Responsive page title." },
+      "body": { "displayName": "System Body", "purpose": "Dashboard descriptions and supporting content." },
+      "label": { "displayName": "System Label", "purpose": "Compact navigation and register labels." }
+    },
+    "shadows": [
+      { "name": "focus-halo", "value": "0 0 0 2px #6b9d7826", "purpose": "Soft green focus state for the search field." },
+      { "name": "overlay", "value": "0 10px 25px #183c3a1a", "purpose": "Notification popover depth." },
+      { "name": "mobile-drawer", "value": "12px 0 32px #10261e32", "purpose": "Separate the open navigation drawer from its scrim." }
+    ],
+    "motion": [
+      { "name": "standard", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Short route entrance and responsive drawer motion." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Removes meaningful movement for reduced-motion users." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1500px" },
+      { "name": "tablet", "value": "1120px" },
+      { "name": "mobile", "value": "760px" },
+      { "name": "compact", "value": "390px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Compact company and role search field in the product bar.",
+      "html": "<label class=\"ds-input-search\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg><input placeholder=\"Search companies or roles\" /></label>",
+      "css": ".ds-input-search { display:flex; width:237px; height:34px; align-items:center; gap:8px; padding:0 9px; color:#62776b; background:#fffefa; border:1px solid #dfe6df; border-radius:4px; } .ds-input-search input { width:100%; min-width:0; color:#233330; background:transparent; border:0; outline:0; font:10px ui-sans-serif,system-ui,sans-serif; } .ds-input-search:focus-within { border-color:#6b9d78; box-shadow:0 0 0 2px #6b9d7826; } .ds-input-search:focus-within input { outline:0; } @media(max-width:760px) { .ds-input-search { width:clamp(34px,36vw,215px); } }"
+    },
+    {
+      "name": "Selected Workspace Navigation",
+      "kind": "nav",
+      "description": "Deep green workspace navigation with a visible selected route.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Overview</a><a class=\"ds-nav-selected\" href=\"#\">Placement pathway</a><a href=\"#\">Placement drives</a></nav>",
+      "css": ".ds-nav { display:grid; gap:4px; width:220px; padding:8px; color:#c3d2ca; background:#183c3a; font:500 11px ui-sans-serif,system-ui,sans-serif; } .ds-nav a { min-height:42px; display:flex; align-items:center; padding:0 10px; color:inherit; text-decoration:none; border-radius:4px; } .ds-nav a:hover { color:#fff; background:#ffffff12; } .ds-nav .ds-nav-selected { color:#f7f8ef; background:#ffffff1b; box-shadow:inset 3px 0 0 #e9b45e; } .ds-nav a:focus-visible { outline:3px solid #986c24; outline-offset:3px; }"
+    },
+    {
+      "name": "Stage Tag",
+      "kind": "chip",
+      "description": "Text and dot identify a drive's current hiring stage.",
+      "html": "<span class=\"ds-stage-tag\"><i></i>Recruiter review</span>",
+      "css": ".ds-stage-tag { display:inline-flex; align-items:center; gap:5px; padding:4px 6px; color:#805b26; background:#f7efdd; border-radius:3px; font:8px ui-sans-serif,system-ui,sans-serif; } .ds-stage-tag i { width:5px; height:5px; background:#c7943e; border-radius:50%; }"
+    },
+    {
+      "name": "Report Section",
+      "kind": "card",
+      "description": "Flat report container separated with thin horizontal rules.",
+      "html": "<section class=\"ds-report\"><h3>Department placement rate</h3><p>Computer science <strong>86%</strong></p></section>",
+      "css": ".ds-report { padding:16px 19px; color:#233330; background:#fffefa; border-top:1px solid #dce5de; border-bottom:1px solid #dce5de; font:11px/1.5 ui-sans-serif,system-ui,sans-serif; } .ds-report h3 { margin:0 0 12px; font-size:15px; } .ds-report p { display:flex; justify-content:space-between; margin:0; padding:8px 0; border-bottom:1px solid #e7ede7; }"
+    },
+    {
+      "name": "Placement Pathway",
+      "kind": "custom",
+      "description": "Connected stages show counts and role ownership through an offer.",
+      "html": "<div class=\"ds-pathway\"><button><span>01</span><strong>Drives open</strong><small>Recruiter owns this step</small></button><i></i><button><span>02</span><strong>Applications</strong><small>Student owns this step</small></button></div>",
+      "css": ".ds-pathway { display:flex; align-items:center; gap:10px; padding:16px; background:#eaf1e7; } .ds-pathway button { display:grid; justify-items:center; gap:5px; padding:4px 8px; color:#294439; background:transparent; border:0; font:10px ui-sans-serif,system-ui,sans-serif; } .ds-pathway button span { display:grid; width:39px; height:39px; place-items:center; color:#416e54; background:#eaf1e7; border:2px solid #79aa81; border-radius:50%; box-shadow:0 0 0 5px #eaf1e7; font-size:9px; } .ds-pathway button:hover span { transform:scale(1.07); } .ds-pathway button:focus-visible { outline:3px solid #986c24; outline-offset:3px; } .ds-pathway i { height:2px; flex:1; background:#b8d0b8; } @media(max-width:760px) { .ds-pathway { align-items:stretch; flex-direction:column; } .ds-pathway button { grid-template-columns:32px 1fr; justify-items:start; text-align:left; } .ds-pathway button span { grid-row:span 2; width:31px; height:31px; } .ds-pathway i { width:2px; height:16px; margin-left:14px; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Placement Pathway Map",
+    "overview": "CareerForge makes campus hiring legible as a shared journey. The admin overview follows a drive from opening through student applications, recruiter review, interviews, and offers. Route markers connect activity to the role responsible for the next step, so the dashboard reads like an operating map rather than a collection of unrelated reports.\n\nThe surface uses a light, paper-like field, deep green navigation, and restrained botanical greens for active progress. Amber, lavender, and terracotta distinguish review, interview, and offer states. Compact system typography and thin rules keep the dense operations data easy to scan. All current figures are explicitly illustrative.",
+    "keyCharacteristics": [
+      "Placement stages are the main organizing structure.",
+      "Role ownership is visible beside each handoff.",
+      "Flat, lightly layered surfaces keep comparisons clear.",
+      "The pathway becomes a vertical route on narrow screens."
+    ],
+    "rules": [
+      { "name": "The Role-Color Rule", "body": "Use stage colors to distinguish workflow states; keep status labels present so color is never the only signal.", "section": "colors" },
+      { "name": "The System-Voice Rule", "body": "Use the system UI stack throughout; let size and weight establish hierarchy instead of introducing a display face.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Use tonal layers and borders for resting content; reserve shadows for overlays and state cues.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do make stage ownership and status explicit.",
+      "Do label demonstration figures as illustrative.",
+      "Do keep the placement route as the dominant organizing element.",
+      "Do adapt route and record layouts for narrow screens."
+    ],
+    "donts": [
+      "Don't rely on status color without a text label.",
+      "Don't split the page into unrelated hero KPI cards.",
+      "Don't present illustrative figures as verified live analytics."
+    ]
+  }
+}
