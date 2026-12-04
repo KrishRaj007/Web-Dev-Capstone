@@ -1,0 +1,163 @@
+{
+  "title": "Choose the dashboard direction",
+  "question": "Which visual system should guide CareerForge’s placement analytics dashboard? Each option keeps admin oversight, with student, recruiter, and coordinator activity visible.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Placement Register",
+      "kicker": "THE ROLL",
+      "lineage": "University registrar ledgers and placement office registers",
+      "thesis": "A disciplined operations ledger makes every placement outcome traceable by term, department, drive, and role.",
+      "palette": ["#f5f2e9", "#202c3b", "#426b63", "#c45f3e"],
+      "materials": ["printed register rules", "aligned data columns", "tabular numerals"],
+      "viewport": "A compact masthead leads into four outcome totals, a term comparison chart, a department register, and the live drive table.",
+      "risk": "Can feel bureaucratic unless the live placement flow stays prominent.",
+      "raised": [
+        {"from": "Ikeda data field", "raise": "Keep numerical alignment precise and information-dense without strobing or visual noise."},
+        {"from": "Labanotation score", "raise": "Preserve the order and timing of student-to-recruiter handoffs."},
+        {"from": "Saville catalog sleeve", "raise": "Give each drive and role clear, repeatable metadata."}
+      ],
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label":"masthead", "x":0,"y":0,"w":12,"h":1,"accent":true},
+        {"label":"nav rail", "x":0,"y":1,"w":2,"h":9},
+        {"label":"term and controls", "x":2,"y":1,"w":10,"h":1},
+        {"label":"outcome totals", "x":2,"y":2,"w":10,"h":2,"accent":true},
+        {"label":"term trend", "x":2,"y":4,"w":7,"h":3},
+        {"label":"department rates", "x":9,"y":4,"w":3,"h":3},
+        {"label":"drive register", "x":2,"y":7,"w":7,"h":3},
+        {"label":"handoff queue", "x":9,"y":7,"w":3,"h":3}
+      ]}
+    },
+    {
+      "id": "model-pick",
+      "label": "Placement Pathway Map",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Campus journey maps and service blueprints",
+      "thesis": "A connected pathway turns the student-to-recruiter journey into the dashboard’s organizing structure.",
+      "palette": ["#f4f7f2", "#183c3a", "#4c9b7b", "#e5a451"],
+      "materials": ["route lines", "stage markers", "role-owned lanes"],
+      "viewport": "The first view follows drives from posted to offers, with actor handoffs and outcome totals attached to each stage.",
+      "risk": "A funnel can flatten exceptions unless the drive list and stalled handoffs stay one click away.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label":"top bar", "x":0,"y":0,"w":12,"h":1,"accent":true},
+        {"label":"role and term controls", "x":0,"y":1,"w":12,"h":1},
+        {"label":"outcome summary", "x":0,"y":2,"w":12,"h":2},
+        {"label":"placement pathway stages", "x":0,"y":4,"w":12,"h":3,"accent":true},
+        {"label":"department comparison", "x":0,"y":7,"w":5,"h":3},
+        {"label":"recent drives and handoffs", "x":5,"y":7,"w":7,"h":3}
+      ]}
+    },
+    {
+      "id": "challenger-zoo",
+      "label": "Faculty Territory Map",
+      "verdict": "competitive",
+      "lineage": "Campus guide maps",
+      "thesis": "Department placement outcomes become distinct territories that reveal where support is needed.",
+      "palette": ["#f5f1e4", "#2c2e2a", "#8ed462", "#ff705d"],
+      "materials": ["flat faculty regions", "clear map labels", "department-level data"],
+      "viewport": "A department map leads, with selectable faculty regions opening placement rates, active drives, and application handoffs.",
+      "case": "Strong campus identification; slightly weaker than the register on exact cross-department comparison.",
+      "risk": "The map metaphor can distort comparison if region size appears to encode outcomes.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label":"navigation and term", "x":0,"y":0,"w":12,"h":1},
+        {"label":"dashboard heading and totals", "x":0,"y":1,"w":12,"h":2},
+        {"label":"faculty territories", "x":0,"y":3,"w":8,"h":5,"accent":true},
+        {"label":"selected faculty detail", "x":8,"y":3,"w":4,"h":5},
+        {"label":"drive handoffs", "x":0,"y":8,"w":12,"h":2}
+      ]}
+    },
+    {
+      "id": "challenger-folio",
+      "label": "Cohort Progression Folio",
+      "verdict": "competitive",
+      "lineage": "Botanical plates aligned across a season",
+      "thesis": "Fixed-scale cohort comparisons show how placement outcomes change from application to offer over time.",
+      "palette": ["#f3eee2", "#293b32", "#6a8d5d", "#b84b3e"],
+      "materials": ["registered comparison baselines", "term plates", "small-caption annotation"],
+      "viewport": "A matched set of term comparisons anchors the page, followed by the current drive and handoff workload.",
+      "case": "Excellent longitudinal clarity; less immediately tied to the four roles than the pathway map.",
+      "risk": "Can overemphasize historical comparison when admins need current exceptions.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label":"masthead and filters", "x":0,"y":0,"w":12,"h":1,"accent":true},
+        {"label":"placement headline", "x":0,"y":1,"w":12,"h":1},
+        {"label":"matched term comparisons", "x":0,"y":2,"w":12,"h":4,"accent":true},
+        {"label":"department trend", "x":0,"y":6,"w":5,"h":2},
+        {"label":"cohort notes", "x":5,"y":6,"w":7,"h":2},
+        {"label":"current drive queue", "x":0,"y":8,"w":12,"h":2}
+      ]}
+    },
+    {
+      "id": "challenger-crouwel",
+      "label": "Grid-Coded Placement Index",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel grid-based typographic specimens",
+      "thesis": "A visible modular grid keeps metrics, departments, drives, and roles in one exact reading system.",
+      "palette": ["#f8f8f4", "#202d49", "#7997c5", "#cf5b42"],
+      "materials": ["modular grid", "aligned numerals", "restrained accent planes"],
+      "viewport": "A large placement index anchors a measured grid of rates, stage counts, and drive rows.",
+      "case": "High scan clarity and exact alignment; weaker audience recognition than an academic register.",
+      "risk": "The visible grid can become decoration if it does not carry data alignment.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label":"grid masthead", "x":0,"y":0,"w":12,"h":1,"accent":true},
+        {"label":"placement rate index", "x":0,"y":1,"w":4,"h":3,"accent":true},
+        {"label":"outcome totals", "x":4,"y":1,"w":8,"h":3},
+        {"label":"monthly outcome grid", "x":0,"y":4,"w":8,"h":3},
+        {"label":"role workload", "x":8,"y":4,"w":4,"h":3},
+        {"label":"drive records", "x":0,"y":7,"w":12,"h":3}
+      ]}
+    },
+    {
+      "id": "challenger-ikeda",
+      "label": "Data-Sublime Field",
+      "verdict": "declined",
+      "lineage": "Ryoji Ikeda’s data-sublime installations",
+      "palette": ["#050505", "#ffffff"],
+      "materials": ["pixel-crisp bars", "hairline rules", "dense numerics"],
+      "case": "Poor audience identification and reduced product clarity for daily placement operations.",
+      "kept": "Keep exact numerical alignment and a useful density of operational data.",
+      "risk": "Strobing, pure monochrome fields, and extreme density make core operations harder to scan."
+    },
+    {
+      "id": "challenger-labanotation",
+      "label": "Labanotation Score",
+      "verdict": "declined",
+      "lineage": "Dance notation scores",
+      "palette": ["#ffffff", "#191919", "#e6e6e6"],
+      "materials": ["timed action blocks", "paired actor lanes", "vertical sequence"],
+      "case": "The notation vocabulary is unfamiliar and obscures straightforward application status.",
+      "kept": "Keep the application and offer stages in a clearly ordered timeline.",
+      "risk": "A specialist movement notation is difficult to learn in an operational dashboard."
+    },
+    {
+      "id": "challenger-saville",
+      "label": "Coded Catalog Sleeve",
+      "verdict": "declined",
+      "lineage": "Peter Saville’s catalog-sleeve indexing",
+      "palette": ["#121212", "#f1eee8", "#cb543e"],
+      "materials": ["catalog codes", "strong metadata hierarchy", "edition labels"],
+      "case": "A coded sleeve language does not make the placement workflow clearer than a register.",
+      "kept": "Keep a consistent metadata hierarchy for each company, role, drive, and date.",
+      "risk": "Abstract codes can make company and role identity harder to recognize."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": true},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A conventional KPI dashboard with summary cards, a line chart, and recent activity tables.",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["clean grid", "neutral surfaces", "standard charts"],
+    "viewport": "Four metric cards lead into a monthly chart and a drive table.",
+    "risk": "Familiar and efficient, but it does little to explain the placement handoffs across roles.",
+    "wireframe": {"cols": 12, "rows": 10, "regions": [
+      {"label":"top navigation", "x":0,"y":0,"w":12,"h":1},
+      {"label":"page title and filters", "x":0,"y":1,"w":12,"h":1},
+      {"label":"KPI cards", "x":0,"y":2,"w":12,"h":2,"accent":true},
+      {"label":"line chart", "x":0,"y":4,"w":8,"h":3},
+      {"label":"breakdown chart", "x":8,"y":4,"w":4,"h":3},
+      {"label":"recent activity table", "x":0,"y":7,"w":12,"h":3}
+    ]}
+  },
+  "steer": true
+}
