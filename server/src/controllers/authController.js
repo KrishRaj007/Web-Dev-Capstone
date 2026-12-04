@@ -9,11 +9,16 @@ import { ConflictError, UnauthorizedError, ValidationError } from '../errors.js'
 
 export async function register(req, res, next) {
   let session = null;
-  try {
-    session = await mongoose.startSession();
-    session.startTransaction();
-  } catch {
-    session = null;
+  const topologyType = mongoose.connection.client?.topology?.description?.type;
+  const supportsTransactions = ['ReplicaSetWithPrimary', 'Sharded'].includes(topologyType);
+
+  if (supportsTransactions) {
+    try {
+      session = await mongoose.startSession();
+      session.startTransaction();
+    } catch {
+      session = null;
+    }
   }
 
   const sessionOpt = session ? { session } : {};
@@ -46,8 +51,12 @@ export async function register(req, res, next) {
     const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
     res.status(201).json({ success: true, message: 'Account created successfully', data: { token, user: { id: user._id, name: user.name, email: user.email, role: user.role } } });
   } catch (err) {
-    if (session) {
-      await session.abortTransaction();
+    if (session?.inTransaction()) {
+      try {
+        await session.abortTransaction();
+      } catch {
+        // Keep the original registration error if aborting also fails.
+      }
     }
     next(err);
   } finally {
@@ -86,3 +95,4 @@ export async function getMe(req, res, next) {
     next(err);
   }
 }
+
