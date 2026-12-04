@@ -3,7 +3,6 @@ import RecruiterProfile from '../models/RecruiterProfile.js';
 import AuditLog from '../models/AuditLog.js';
 import { ConflictError, NotFoundError } from '../errors.js';
 import StudentProfile from '../models/StudentProfile.js';
-import AuditLog from '../models/AuditLog.js';
 
 export async function listAuditLogs(req, res, next) {
   try {
