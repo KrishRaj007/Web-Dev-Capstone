@@ -116,7 +116,7 @@ The palette pairs deep campus green with soft green-gray surfaces and quiet stat
 
 ## Layout
 
-The desktop shell uses a 250px fixed sidebar and a centered content region capped at 1370px. The page content has 34px horizontal gutters on wide screens. At 1120px the sidebar narrows and the comparison and handoff areas stack. At 760px the sidebar becomes a slide-in drawer, the journey changes to a vertical route, and the drive table becomes stacked records. At 390px gutters and labels tighten for small phones. The dashboard uses thin dividers and compact 4–24px spacing rather than floating KPI cards.
+The desktop shell uses a 250px fixed sidebar and a centered content region capped at 1370px. The page content has 34px horizontal gutters on wide screens. Sidebar controls switch between Overview, Placement pathway, Placement drives, Role activity, and Department outcomes views. At 1120px the sidebar narrows and the comparison and handoff areas stack. At 760px the sidebar becomes a slide-in drawer, the journey changes to a vertical route, and the drive table becomes stacked records. At 390px gutters and labels tighten for small phones. The dashboard uses thin dividers and compact 4–24px spacing rather than floating KPI cards.
 
 ## Elevation & Depth
 
@@ -155,9 +155,13 @@ Inputs, navigation, and content sections use mostly 3–6px corners. Circular ro
 ### Navigation
 - **Style:** Fixed dark green desktop sidebar with light labels; selected route gets a warm inset marker and translucent fill.
 - **Mobile:** Off-canvas drawer with scrim, opened from the top bar.
+- **Admin role switcher:** The profile control opens a compact menu for Student, Recruiter, and Coordinator workspaces.
 
 ### Placement Pathway
 Five connected stage markers form a horizontal route on desktop and a vertical route on mobile. Each stage displays its count, label, and responsible role. Selecting a stage filters both the drive list and handoff queue.
+
+### Analytics Charts
+The admin overview pairs a labeled weekly offer trend with a donut breakdown of drive types. Use direct labels and a restrained green, amber, and lavender palette. Keep both charts visibly marked as illustrative until connected to verified data.
 
 ## Do's and Don'ts
 
